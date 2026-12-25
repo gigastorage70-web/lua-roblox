@@ -51,4 +51,6 @@ jobs:
           luajit tools/lua-cli/test_cli.lua
 
       - name: Build Roblox place file (Rojo)
-        run: rojo build default.project.json -o build/ForgeCore.rbxlx
+        run: |
+          mkdir -p build
+          rojo build default.project.json -o build/ForgeCore.rbxlx
