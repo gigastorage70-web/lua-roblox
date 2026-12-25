@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install LuaJIT and tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y luajit unzip curl
+          mkdir -p "$HOME/.local/bin"
+
+          curl -sSL "https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip" -o /tmp/lune.zip
+          unzip -o /tmp/lune.zip -d "$HOME/.local/bin"
+
+          curl -sSL "https://github.com/rojo-rbx/rojo/releases/download/v7.8.1/rojo-7.8.1-linux-x86_64.zip" -o /tmp/rojo.zip
+          unzip -o /tmp/rojo.zip -d "$HOME/.local/bin"
+
+          curl -sSL "https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64.zip" -o /tmp/stylua.zip
+          unzip -o /tmp/stylua.zip -d "$HOME/.local/bin"
+
+          curl -sSL "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-linux.zip" -o /tmp/selene.zip
+          unzip -o /tmp/selene.zip -d "$HOME/.local/bin"
+
+          chmod +x "$HOME/.local/bin/"*
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Check formatting (StyLua)
+        run: stylua --check src mocks tests scripts
+
+      - name: Lint Roblox Luau (Selene)
+        run: selene src
+
+      - name: Run unit & integration tests (Lune)
+        run: lune run scripts/run_tests.luau
+
+      - name: Run demo session & LuaJIT CLI checks
+        run: |
+          lune run scripts/demo_session.luau
+          luajit tools/lua-cli/log_analyzer.lua logs/demo_session.jsonl --fail-on-error
+          luajit tools/lua-cli/config_checker.lua src
+          luajit tools/lua-cli/test_cli.lua
+
+      - name: Build Roblox place file (Rojo)
+        run: rojo build default.project.json -o build/ForgeCore.rbxlx
