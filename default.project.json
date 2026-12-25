@@ -1,0 +1,30 @@
+{
+  "name": "ForgeCoreResourceFramework",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "ForgeCore": {
+        "$className": "Folder",
+        "Shared": {
+          "$path": "src/Shared"
+        }
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "ForgeCoreServer": {
+        "$path": "src/Server"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "ForgeCoreClient": {
+          "$path": "src/Client"
+        }
+      }
+    }
+  }
+}

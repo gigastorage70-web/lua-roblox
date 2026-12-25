@@ -1,0 +1,8 @@
+std = "roblox"
+
+[rules]
+global_usage = "warn"
+shadowing = "allow"
+unused_variable = "warn"
+deprecated = "deny"
+manual_table_clone = "allow"

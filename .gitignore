@@ -1,0 +1,23 @@
+# Local downloaded toolchains (never commit binaries)
+.tools/
+
+# Build artifacts & Roblox Studio place files
+build/
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+*.rbxl.lock
+*.rbxlx.lock
+
+# Generated logs & runtime exports
+logs/
+*.jsonl
+*.log
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+.vscode/
+.idea/
